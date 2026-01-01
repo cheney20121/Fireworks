@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 元旦烟花模拟器</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* New UI Styles */
+        #settings {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 10px;
+            color: #fff;
+            z-index: 100;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: monospace;
+            width: 250px;
+            display: none;
+        }
+        #settings.visible { display: block; }
+        
+        .setting-row {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .setting-row label {
+            margin-bottom: 5px;
+            font-size: 12px;
+            color: #aaa;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            accent-color: #ff0055;
+        }
+
+        #toggleSettings {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 101;
+            background: none;
+            border: 1px solid white;
+            padding: 5px 10px;
+            font-size: 20px;
+        }
+
+        .stat-value {
+            float: right;
+            color: #ff0055;
+        }
+    </style>
+</head>
+<body>
+    <!-- 交互提示层 -->
+    <div id="intro">
+        <h1>元旦烟花模拟系统</h1>
+        <p>点击屏幕开启盛典</p>
+    </div>
+
+    <!-- 设置面板 -->
+    <button id="toggleSettings">⚙️</button>
+    <div id="settings">
+        <h3>模拟参数</h3>
+        <div class="setting-row">
+            <label>风力 (Wind) <span id="val-wind" class="stat-value">0</span></label>
+            <input type="range" id="wind" min="-5" max="5" step="0.1" value="0">
+        </div>
+        <div class="setting-row">
+            <label>重力 (Gravity) <span id="val-gravity" class="stat-value">0.05</span></label>
+            <input type="range" id="gravity" min="0.01" max="0.1" step="0.01" value="0.05">
+        </div>
+        <div class="setting-row">
+            <label>发射频率 (Frequency) <span id="val-freq" class="stat-value">Normal</span></label>
+            <input type="range" id="frequency" min="1" max="10" step="1" value="5">
+        </div>
+        <div class="setting-row">
+            <button id="clearBtn">清除屏幕</button>
+        </div>
+        <div class="setting-row">
+            <small>FPS: <span id="fps">0</span> | Particles: <span id="pcount">0</span></small>
+        </div>
+    </div>
+
+    <!-- 底部控制 -->
+    <div id="controls">
+        <div class="control-group">
+            <label>音效 <input type="checkbox" id="soundToggle" checked></label>
+        </div>
+        <div class="control-group">
+            <label>自动模式 <input type="checkbox" id="autoToggle" checked></label>
+        </div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <!-- 脚本加载 -->
+    <script type="module" src="js/main.js?v=3"></script>
+</body>
+</html>
